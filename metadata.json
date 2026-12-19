@@ -1,0 +1,6 @@
+{
+  "name": "FitStreak",
+  "description": "Student fitness and activity tracker with 7-day analytics, smart date-based alerts, movement timer, streak badges, Gemini AI coaching with Search and Maps grounding, interactive route discovery, and optional cloud sync and Google Sheets export.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

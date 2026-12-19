@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "ActivityEntry": {
+      "title": "ActivityEntry",
+      "description": "A single student fitness or movement session.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "activity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Walking",
+            "Cycling",
+            "Running",
+            "Sports",
+            "Yoga & Mobility",
+            "Strength",
+            "Dance & Cardio",
+            "Swimming",
+            "Other"
+          ]
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "energyAfter": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "timer", "route"]
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "syncedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "date",
+        "activity",
+        "category",
+        "minutes",
+        "energyAfter",
+        "source",
+        "createdAt",
+        "updatedAt",
+        "syncedAt"
+      ]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private weekly active-minutes goal settings for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "maxLength": 128
+        },
+        "weeklyGoalMinutes": {
+          "type": "number"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "weeklyGoalMinutes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/ActivityEntry" },
+      "description": "Owner-only activity log entries synced from the browser."
+    },
+    "/users/{userId}/settings/preferences": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-only weekly goal preferences."
+    }
+  }
+}
