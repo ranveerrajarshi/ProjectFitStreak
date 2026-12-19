@@ -73,3 +73,22 @@ npm run build
 - Google OAuth access tokens for optional Google Sheets export are kept strictly in browser memory (never persisted to `localStorage` or `sessionStorage`).
 - Firestore rules (`firestore.rules`) enforce strict owner-only access with field validation, ID hardening, and `request.time` integrity.
 - No API keys, passwords, or real personal details are committed in this repository.
+
+This app was made using Google Ai Studio
+
+App Live Link:- https://projectfitstreak.ai.studio/
+
+App Screenshots:-
+
+![Project Screenshot](Screenshots/Screenshot1.png)
+
+![Project Screenshot](Screenshots/Screenshot2.png)
+
+![Project Screenshot](Screenshots/Screenshot3.png)
+
+![Project Screenshot](Screenshots/Screenshot4.png)
+
+![Project Screenshot](Screenshots/Screenshot5.png)
+
+![Project Screenshot](Screenshots/Screenshot6.png)
+
